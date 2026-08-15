@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Harish D | AI & Data Science | Web Developer Portfolio</title>
+  <meta name="description" content="Portfolio of Harish D - B.Tech AI & Data Science student, Web Developer, Oracle Certified Associate, and Competitive Programmer." />
+  
+  <!-- Google Fonts: Alex Brush, Cinzel, Playfair Display, Plus Jakarta Sans, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cinzel:wght@500;700;800;900&family=Playfair+Display:ital,wght@0,500;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Custom CSS Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- JavaScript App Logic & Tailwind Config -->
+  <script src="script.js"></script>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="font-sans antialiased bg-[#140C07] text-[#FFFBF7] selection:bg-[#C68B59] selection:text-[#140C07] relative">
+  
+  <!-- 3D INTERACTIVE COFFEE STEAM CANVAS BACKGROUND -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- TOAST CONTAINER -->
+  <div id="toast-container" class="fixed bottom-6 right-6 z-50"></div>
+
+  <!-- FIXED LEFT MAHOGANY SIDEBAR (DESKTOP) -->
+  <aside class="fixed top-0 bottom-0 left-0 w-64 bg-[#1E130B] border-r border-[#C68B59]/30 hidden md:flex flex-col justify-between p-6 z-40 shadow-2xl">
+    <!-- Top Laurel Wreath Emblem & Brand -->
+    <div class="text-center space-y-4 pt-2">
+      <!-- Laurel Wreath Emblem with Letter H -->
+      <div class="relative w-20 h-20 mx-auto flex items-center justify-center">
+        <svg class="absolute inset-0 w-full h-full text-[#C68B59]" viewBox="0 0 100 100" fill="none" stroke="currentColor">
+          <path d="M 30,85 C 15,65 15,35 35,20 C 42,15 48,15 50,18 C 52,15 58,15 65,20 C 85,35 85,65 70,85" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M 22,75 C 12,58 15,38 30,26" stroke-width="1.5" stroke-dasharray="2 3"/>
+          <path d="M 78,75 C 88,58 85,38 70,26" stroke-width="1.5" stroke-dasharray="2 3"/>
+          <circle cx="50" cy="50" r="42" stroke="currentColor" stroke-width="1.5" opacity="0.4"/>
+        </svg>
+        <span class="font-vintage-serif font-black text-3xl text-[#FFFBF7]">H</span>
+      </div>
+
+      <div>
+        <h1 class="font-vintage-serif font-bold text-xl tracking-widest text-[#FFFBF7] uppercase">HARISH D</h1>
+        <p class="text-[11px] text-[#C68B59] font-mono pt-1">AI & Data Science Enthusiast</p>
+      </div>
+      <div class="w-12 h-px bg-gradient-to-r from-transparent via-[#C68B59] to-transparent mx-auto"></div>
+    </div>
+
+    <!-- Navigation Menu Links -->
+    <nav class="space-y-1.5 text-xs font-semibold uppercase tracking-wider text-[#E6CCB2]">
+      <a href="#home" class="sidebar-link flex items-center space-x-3 px-4 py-2 rounded-xl hover:text-[#D4A373]">
+        <i data-lucide="home" class="w-4 h-4 text-[#C68B59]"></i>
+        <span>HOME</span>
+      </a>
+      <a href="#about" class="sidebar-link flex items-center space-x-3 px-4 py-2 rounded-xl hover:text-[#D4A373]">
+        <i data-lucide="user" class="w-4 h-4 text-[#C68B59]"></i>
+        <span>ABOUT</span>
+      </a>
+      <a href="#what-i-do" class="sidebar-link flex items-center space-x-3 px-4 py-2 rounded-xl hover:text-[#D4A373]">
+        <i data-lucide="sparkles" class="w-4 h-4 text-[#C68B59]"></i>
+        <span>WHAT I DO</span>
+      </a>
+      <a href="#projects" class="sidebar-link flex items-center space-x-3 px-4 py-2 rounded-xl hover:text-[#D4A373]">
+        <i data-lucide="briefcase" class="w-4 h-4 text-[#C68B59]"></i>
+        <span>PROJECTS</span>
+      </a>
+      <a href="#skills" class="sidebar-link flex items-center space-x-3 px-4 py-2 rounded-xl hover:text-[#D4A373]">
+        <i data-lucide="code-2" class="w-4 h-4 text-[#C68B59]"></i>
+        <span>SKILLS</span>
+      </a>
+      <a href="#certificates" class="sidebar-link flex items-center space-x-3 px-4 py-2 rounded-xl hover:text-[#D4A373]">
+        <i data-lucide="award" class="w-4 h-4 text-[#C68B59]"></i>
+        <span>CERTIFICATES</span>
+      </a>
+      <a href="#experience" class="sidebar-link flex items-center space-x-3 px-4 py-2 rounded-xl hover:text-[#D4A373]">
+        <i data-lucide="briefcase" class="w-4 h-4 text-[#C68B59]"></i>
+        <span>EXPERIENCE</span>
+      </a>
+      <a href="#education" class="sidebar-link flex items-center space-x-3 px-4 py-2 rounded-xl hover:text-[#D4A373]">
+        <i data-lucide="graduation-cap" class="w-4 h-4 text-[#C68B59]"></i> 
+        <span>EDUCATION</span>
+      </a>
+      <button onclick="openResumeModal()" class="w-full sidebar-link flex items-center space-x-3 px-4 py-2 rounded-xl hover:text-[#D4A373] text-left">
+        <i data-lucide="file-text" class="w-4 h-4 text-[#C68B59]"></i>
+        <span>RESUME</span>
+      </button>
+      <a href="#contact" class="sidebar-link flex items-center space-x-3 px-4 py-2 rounded-xl hover:text-[#D4A373]">
+        <i data-lucide="mail" class="w-4 h-4 text-[#C68B59]"></i>
+        <span>CONTACT</span>
+      </a>
+    </nav>
+
+    <!-- Bottom Social Links Bar -->
+    <div class="pt-4 border-t border-[#C68B59]/30 flex items-center justify-around">
+      <!-- GitHub -->
+      <a href="https://github.com/Harish5100" target="_blank" class="social-icon-link p-2" title="GitHub Profile">
+        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+      </a>
+      <!-- LinkedIn -->
+      <a href="https://linkedin.com/in/harish-d-1349092ba" target="_blank" class="social-icon-link p-2" title="LinkedIn Profile">
+        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+      </a>
+      <!-- Instagram -->
+      <a href="https://www.instagram.com/jack._.d._.harish._.07?utm_source=qr&igsh=MWsxcG1lcnRycjE2eQ==" target="_blank" class="social-icon-link p-2" title="Instagram Profile">
+        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+      </a>
+      <!-- LeetCode -->
+      <a href="https://leetcode.com/u/jack3522/" target="_blank" class="social-icon-link p-2" title="LeetCode Profile">
+        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M13.483 0a1.374 1.374 0 0 0-.961.438L7.17 5.79a1.374 1.374 0 0 0-.416.942c0 .357.143.7.396.953l4.73 4.73a1.374 1.374 0 0 0 1.944 0 1.374 1.374 0 0 0 0-1.944L9.58 6.227l5.12-5.12A1.374 1.374 0 0 0 13.483 0zm-6.19 7.426a1.374 1.374 0 0 0-.962.438L.438 13.758a1.374 1.374 0 0 0 0 1.944l5.893 5.893a1.374 1.374 0 0 0 1.944 0l5.893-5.893a1.374 1.374 0 0 0 0-1.944L8.255 7.864a1.374 1.374 0 0 0-.962-.438zm9.646 2.5a1.374 1.374 0 0 0-.97.402l-2.485 2.485a1.374 1.374 0 1 0 1.944 1.944l2.485-2.485a1.374 1.374 0 0 0-.974-2.346zm-5.412 4.41l-4.52 4.52-4.52-4.52 4.52-4.52 4.52 4.52zm8.384.815H12.75a1.374 1.374 0 1 0 0 2.748h7.161a1.374 1.374 0 1 0 0-2.748z"/></svg>
+      </a>
+      <!-- Email -->
+      <a href="mailto:d.harish902540@gmail.com" class="social-icon-link p-2" title="Email Harish">
+        <svg class="w-5 h-5 stroke-current fill-none" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      </a>
+    </div>
+  </aside>
+
+  <!-- MOBILE NAVIGATION NAVBAR HEADER -->
+  <header class="md:hidden fixed top-0 left-0 right-0 z-40 bg-[#1E130B] border-b border-[#C68B59]/30 px-4 py-3 flex items-center justify-between">
+    <div class="flex items-center space-x-3">
+      <div class="w-8 h-8 rounded-full border border-[#C68B59] overflow-hidden">
+        <img src="./ME.jpeg" alt="Harish D" class="w-full h-full object-cover" />
+      </div>
+      <span class="font-vintage-serif font-bold text-base text-[#FFFBF7]">HARISH D</span>
+    </div>
+
+    <div class="flex items-center space-x-2">
+      <button onclick="toggleTheme()" class="p-2 text-[#D4A373]">
+        <i id="mobile-theme-icon" data-lucide="coffee" class="w-5 h-5"></i>
+      </button>
+      <button onclick="toggleMobileMenu()" class="p-2 text-[#FFFBF7]">
+        <i data-lucide="menu" class="w-6 h-6"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- MOBILE DRAWER MENU -->
+  <div id="mobile-menu" class="hidden md:hidden fixed inset-x-0 top-14 z-30 bg-[#1E130B] border-b border-[#C68B59]/30 p-6 space-y-4 text-sm font-medium">
+    <a href="#home" onclick="toggleMobileMenu()" class="block text-[#FFFBF7]">HOME</a>
+    <a href="#about" onclick="toggleMobileMenu()" class="block text-[#FFFBF7]">ABOUT</a>
+    <a href="#what-i-do" onclick="toggleMobileMenu()" class="block text-[#FFFBF7]">WHAT I DO</a>
+    <a href="#projects" onclick="toggleMobileMenu()" class="block text-[#FFFBF7]">PROJECTS</a>
+    <a href="#skills" onclick="toggleMobileMenu()" class="block text-[#FFFBF7]">SKILLS</a>
+    <a href="#certificates" onclick="toggleMobileMenu()" class="block text-[#FFFBF7]">CERTIFICATES</a>
+    <a href="#contact" onclick="toggleMobileMenu()" class="block text-[#FFFBF7]">CONTACT</a>
+    <button onclick="openResumeModal(); toggleMobileMenu();" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-[#8C5A3C] to-[#C68B59] text-[#FFFBF7] font-medium text-xs flex items-center justify-center space-x-2">
+      <i data-lucide="file-text" class="w-4 h-4"></i>
+      <span>Digital Resume</span>
+    </button>
+  </div>
+
+  <!-- MAIN VINTAGE PARCHMENT CANVAS -->
+  <main class="md:ml-64 min-h-screen relative z-10 p-6 sm:p-10 lg:p-14 space-y-24">
+
+    <!-- TOP BAR CONTROLS (Download Resume & Settings Gear) -->
+    <div class="flex items-center justify-between md:justify-end space-x-4 pt-12 md:pt-0">
+      <button onclick="openResumeModal()" class="px-5 py-2.5 rounded-xl bg-[#3D271D] text-[#FFFBF7] border border-[#C68B59] hover:bg-[#5C3D2E] transition-all text-xs font-semibold flex items-center space-x-2 shadow-lg">
+        <i data-lucide="download" class="w-4 h-4 text-[#D4A373]"></i>
+        <span>Download Resume</span>
+      </button>
+
+      <button onclick="toggleTheme()" class="p-2.5 rounded-xl bg-[#3D271D] text-[#D4A373] border border-[#C68B59]/40 hover:scale-105 transition-all shadow-lg" title="Toggle Theme & Settings">
+        <i id="theme-icon" data-lucide="settings" class="w-4 h-4"></i>
+      </button>
+    </div>
+
+    <!-- HERO SECTION (MATCHING USER REFERENCE IMAGE) -->
+    <section id="home" class="relative max-w-6xl mx-auto grid lg:grid-cols-12 gap-10 items-center pt-4">
+      <!-- Left Hero Text Box -->
+      <div class="lg:col-span-7 space-y-6 reveal reveal-left">
+        <div>
+          <span class="font-cursive text-3xl sm:text-4xl text-[#C68B59] block">Hello, I'm</span>
+          <h1 class="font-vintage-serif text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-[#FFFBF7] leading-none pt-1">
+            HARISH D
+          </h1>
+          <h2 class="text-base sm:text-xl text-[#D4A373] font-mono pt-3 font-semibold">
+            AI & Data Science Student <span class="text-[#E6CCB2]">| Full Stack Developer</span>
+          </h2>
+        </div>
+
+        <!-- Star / Diamond Divider Line -->
+        <div class="flex items-center space-x-3 text-[#C68B59]">
+          <span class="w-16 h-px bg-[#C68B59]/40"></span>
+          <span class="text-sm">✦</span>
+          <span class="w-16 h-px bg-[#C68B59]/40"></span>
+        </div>
+
+        <p class="text-sm sm:text-base text-[#E6CCB2]/90 max-w-lg leading-relaxed font-sans">
+          Passionate about building intelligent systems and beautiful web experiences. I love turning ideas into real-world solutions.
+        </p>
+
+        <!-- Buttons Row -->
+        <div class="flex flex-wrap items-center gap-4 pt-2">
+          <a href="#projects" class="px-6 py-3 rounded-xl bg-[#3D271D] text-[#FFFBF7] border border-[#C68B59] hover:bg-[#5C3D2E] transition-all font-semibold text-xs sm:text-sm flex items-center space-x-2 shadow-xl">
+            <i data-lucide="briefcase" class="w-4 h-4 text-[#D4A373]"></i>
+            <span>View Projects</span>
+          </a>
+
+          <a href="#contact" class="px-6 py-3 rounded-xl border border-[#C68B59]/60 text-[#E6CCB2] hover:text-[#FFFBF7] hover:border-[#D4A373] transition-all font-semibold text-xs sm:text-sm flex items-center space-x-2">
+            <i data-lucide="mail" class="w-4 h-4 text-[#C68B59]"></i>
+            <span>Contact Me</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Right Arched Profile Frame & Botanical Seal -->
+      <div class="lg:col-span-5 relative flex justify-center lg:justify-end reveal reveal-right delay-200">
+        <div class="relative">
+          <!-- Arched Photo Frame -->
+          <div class="arch-frame w-72 sm:w-80 h-[380px] sm:h-[420px] bg-[#1E130B]">
+            <img src="./ME.jpeg" alt="Harish D Profile" class="w-full h-full object-cover object-top hover:scale-105 transition duration-500 filter contrast-105" style="object-position: 50% 15%;" />
+          </div>
+
+          <!-- Botanical Branch Accent Artwork Overlay -->
+          <div class="absolute -right-12 bottom-6 w-32 h-48 pointer-events-none opacity-85 hidden sm:block">
+            <svg viewBox="0 0 100 150" fill="none" class="w-full h-full text-[#C68B59]">
+              <path d="M 10,140 Q 40,90 70,10" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+              <!-- Leaves -->
+              <path d="M 25,115 C 40,110 45,100 40,95 C 30,95 20,105 25,115 Z" fill="currentColor" opacity="0.7"/>
+              <path d="M 35,90 C 55,85 60,75 52,70 C 40,70 30,80 35,90 Z" fill="currentColor" opacity="0.7"/>
+              <path d="M 45,65 C 65,60 70,50 62,45 C 50,45 40,55 45,65 Z" fill="currentColor" opacity="0.7"/>
+              <path d="M 55,40 C 75,35 80,25 72,20 C 60,20 50,30 55,40 Z" fill="currentColor" opacity="0.7"/>
+            </svg>
+          </div>
+
+          <!-- Rotating Circular Wax Stamp Seal -->
+          <div class="wax-stamp-seal -bottom-5 -left-5 sm:-left-8">
+            <svg class="w-full h-full p-1 text-[#C68B59]" viewBox="0 0 100 100">
+              <path id="seal-text-path" d="M 50, 50 m -37, 0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0" fill="none"/>
+              <text font-size="8.5" font-family="Cinzel" font-weight="bold" fill="currentColor">
+                <textPath href="#seal-text-path" startOffset="0%">DREAM • PLAN • CODE • SUCCEED •</textPath>
+              </text>
+            </svg>
+            <div class="absolute inset-0 flex items-center justify-center text-[#D4A373]">
+              <i data-lucide="sprout" class="w-6 h-6"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT ME SECTION -->
+    <section id="about" class="space-y-8 max-w-6xl mx-auto pt-4">
+      <div class="text-center space-y-2 reveal reveal-up">
+        <h3 class="font-vintage-serif text-[#C68B59] text-xs font-bold tracking-widest uppercase">✦ GET TO KNOW ME ✦</h3>
+        <h2 class="font-vintage-serif text-3xl sm:text-4xl font-bold text-[#FFFBF7]">About Me</h2>
+      </div>
+
+      <div class="parchment-card p-6 sm:p-8 reveal reveal-up delay-100">
+        <div class="grid md:grid-cols-12 gap-8 items-center">
+          <!-- Profile Frame with MY IMAGE.jpeg -->
+          <div class="md:col-span-4 flex justify-center">
+            <div class="relative group">
+              <div class="arch-frame w-56 sm:w-64 h-[300px] sm:h-[340px] bg-[#1E130B] shadow-2xl border-2 border-[#C68B59]/40 overflow-hidden">
+                <img src="./MY IMAGE.jpeg" alt="Harish D Profile" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500" style="object-position: 50% 15%;" />
+              </div>
+              <div class="absolute -bottom-3 -right-3 px-3 py-1.5 rounded-xl bg-[#3D271D] text-[#D4A373] text-[11px] font-mono border border-[#C68B59]/40 shadow-lg">
+                Harish D
+              </div>
+            </div>
+          </div>
+
+          <!-- Bio Content -->
+          <div class="md:col-span-8 space-y-4 text-xs sm:text-sm text-[#E6CCB2]/90 leading-relaxed font-sans">
+            <h4 class="font-vintage-serif text-xl sm:text-2xl font-bold text-[#FFFBF7]">
+              Final-Year B.Tech AI & Data Science Student & Web Developer
+            </h4>
+
+            <p class="leading-relaxed">
+              I am a final-year B.Tech Artificial Intelligence & Data Science student passionate about building practical software and web applications. I work with technologies such as Python, Flask, HTML, CSS, SQLite, Git, and GitHub, and enjoy turning ideas into functional, user-friendly applications.
+            </p>
+
+            <p class="leading-relaxed">
+              I have developed projects such as <strong>Book Buddy</strong> and a <strong>Digital Aptitude platform</strong>, and I am currently expanding my skills in web development, AI, and software engineering. My goal is to start my career as a Web Developer / Software Developer and contribute to real-world technology projects.
+            </p>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-2">
+              <div class="p-3 rounded-xl bg-[#3D271D]/60 border border-[#C68B59]/30 text-center">
+                <span class="text-xs text-[#C68B59] font-mono block">Degree</span>
+                <span class="font-bold text-xs text-[#FFFBF7]">B.Tech AI & DS</span>
+              </div>
+              <div class="p-3 rounded-xl bg-[#3D271D]/60 border border-[#C68B59]/30 text-center">
+                <span class="text-xs text-[#C68B59] font-mono block">Focus</span>
+                <span class="font-bold text-xs text-[#FFFBF7]">Web & Software Dev</span>
+              </div>
+              <div class="p-3 rounded-xl bg-[#3D271D]/60 border border-[#C68B59]/30 text-center col-span-2 sm:col-span-1">
+                <span class="text-xs text-[#C68B59] font-mono block">Key Stack</span>
+                <span class="font-bold text-xs text-[#FFFBF7]">Python, Flask, JS</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHAT I DO SECTION (SERVICES GRID MATCHING MOCKUP) -->
+    <section id="what-i-do" class="space-y-8 max-w-6xl mx-auto">
+      <div class="text-center space-y-2 reveal reveal-up">
+        <h3 class="font-vintage-serif text-[#C68B59] text-xs font-bold tracking-widest uppercase">✦ WHAT I DO ✦</h3>
+        <h2 class="font-vintage-serif text-3xl sm:text-4xl font-bold text-[#FFFBF7]">Core Capabilities</h2>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Card 1: AI & ML -->
+        <div class="parchment-card text-center space-y-4 reveal reveal-up delay-100">
+          <div class="w-14 h-14 mx-auto rounded-2xl bg-[#C68B59]/15 text-[#D4A373] flex items-center justify-center border border-[#C68B59]/30">
+            <i data-lucide="brain-circuit" class="w-7 h-7"></i>
+          </div>
+          <h4 class="font-vintage-serif font-bold text-lg text-[#FFFBF7]">AI & ML</h4>
+          <p class="text-xs text-[#E6CCB2]/80 leading-relaxed">
+            Building machine learning models and intelligent applications.
+          </p>
+        </div>
+
+        <!-- Card 2: Web Development -->
+        <div class="parchment-card text-center space-y-4 reveal reveal-up delay-200">
+          <div class="w-14 h-14 mx-auto rounded-2xl bg-[#C68B59]/15 text-[#D4A373] flex items-center justify-center border border-[#C68B59]/30">
+            <i data-lucide="code-2" class="w-7 h-7"></i>
+          </div>
+          <h4 class="font-vintage-serif font-bold text-lg text-[#FFFBF7]">Web Development</h4>
+          <p class="text-xs text-[#E6CCB2]/80 leading-relaxed">
+            Creating responsive and user-friendly websites and web apps.
+          </p>
+        </div>
+
+        <!-- Card 3: Database -->
+        <div class="parchment-card text-center space-y-4 reveal reveal-up delay-300">
+          <div class="w-14 h-14 mx-auto rounded-2xl bg-[#C68B59]/15 text-[#D4A373] flex items-center justify-center border border-[#C68B59]/30">
+            <i data-lucide="database" class="w-7 h-7"></i>
+          </div>
+          <h4 class="font-vintage-serif font-bold text-lg text-[#FFFBF7]">Database</h4>
+          <p class="text-xs text-[#E6CCB2]/80 leading-relaxed">
+            Working with SQL, SQLite, and data management systems.
+          </p>
+        </div>
+
+        <!-- Card 4: Data Analysis -->
+        <div class="parchment-card text-center space-y-4 reveal reveal-up delay-400">
+          <div class="w-14 h-14 mx-auto rounded-2xl bg-[#C68B59]/15 text-[#D4A373] flex items-center justify-center border border-[#C68B59]/30">
+            <i data-lucide="bar-chart-3" class="w-7 h-7"></i>
+          </div>
+          <h4 class="font-vintage-serif font-bold text-lg text-[#FFFBF7]">Data Analysis</h4>
+          <p class="text-xs text-[#E6CCB2]/80 leading-relaxed">
+            Extracting insights from data and visualizing meaningful results.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURED PROJECTS SECTION -->
+    <section id="projects" class="space-y-8 max-w-6xl mx-auto">
+      <div class="flex items-center justify-between reveal reveal-up">
+        <div>
+          <h3 class="font-vintage-serif text-[#C68B59] text-xs font-bold tracking-widest uppercase">✦ FEATURED PROJECTS ✦</h3>
+          <h2 class="font-vintage-serif text-3xl sm:text-4xl font-bold text-[#FFFBF7]">Selected Work</h2>
+        </div>
+        <a href="https://github.com/Harish5100" target="_blank" class="text-xs font-semibold text-[#D4A373] hover:underline flex items-center space-x-1">
+          <span>View All Projects</span>
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <!-- Project Card 1: Book Buddy -->
+        <div class="parchment-card flex flex-col justify-between space-y-4 group reveal reveal-up delay-100">
+          <div class="space-y-3">
+            <div class="w-12 h-12 rounded-xl bg-[#3D271D] text-[#D4A373] flex items-center justify-center border border-[#C68B59]/30">
+              <i data-lucide="book-open" class="w-6 h-6"></i>
+            </div>
+            <h4 class="font-vintage-serif font-bold text-lg text-[#FFFBF7] group-hover:text-[#D4A373] transition-colors">Book Buddy — Full Stack Python Web Application</h4>
+            <p class="text-xs text-[#E6CCB2]/90 leading-relaxed">
+              Book Buddy exists to build readers—and through them, thinkers. A living library and learning environment where reading is a relationship to be nurtured.
+            </p>
+          </div>
+          <div class="space-y-3 pt-2">
+            <div class="flex flex-wrap gap-1.5">
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-[#3D271D] text-[#D4A373] border border-[#C68B59]/30">Python</span>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-[#3D271D] text-[#D4A373] border border-[#C68B59]/30">Flask</span>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-[#3D271D] text-[#D4A373] border border-[#C68B59]/30">SQLite</span>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-[#3D271D] text-[#D4A373] border border-[#C68B59]/30">REST API</span>
+            </div>
+            
+            <div class="flex flex-col gap-2">
+              <button onclick="openProjectModal('book-buddy')" class="w-full py-2 rounded-xl bg-[#3D271D] text-[#FFFBF7] hover:bg-[#5C3D2E] text-xs font-semibold border border-[#C68B59]/40 transition-all flex items-center justify-center space-x-1.5 shadow-sm">
+                <i data-lucide="book-open" class="w-3.5 h-3.5 text-[#D4A373]"></i>
+                <span>Read Full Vision & Features</span>
+              </button>
+
+              <div class="grid grid-cols-2 gap-2 text-xs">
+                <a href="https://www.book-buddy.in/" target="_blank" class="py-1.5 px-2 rounded-xl bg-[#C68B59]/20 text-[#D4A373] hover:bg-[#C68B59] hover:text-[#140C07] font-semibold flex items-center justify-center space-x-1 border border-[#C68B59]/30 transition-all">
+                  <i data-lucide="globe" class="w-3.5 h-3.5"></i>
+                  <span>Website</span>
+                </a>
+                <a href="https://www.linkedin.com/company/book-buddy-library-organization/" target="_blank" class="py-1.5 px-2 rounded-xl bg-[#0A66C2]/20 text-[#70B5F9] hover:bg-[#0A66C2] hover:text-[#FFFBF7] font-semibold flex items-center justify-center space-x-1 border border-[#0A66C2]/40 transition-all">
+                  <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+                  <span>LinkedIn</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project Card 2: Digital Aptitude -->
+        <div class="parchment-card flex flex-col justify-between space-y-4 group reveal reveal-up delay-200">
+          <div class="space-y-3">
+            <div class="w-12 h-12 rounded-xl bg-[#3D271D] text-[#D4A373] flex items-center justify-center border border-[#C68B59]/30">
+              <i data-lucide="brain" class="w-6 h-6"></i>
+            </div>
+            <h4 class="font-vintage-serif font-bold text-lg text-[#FFFBF7] group-hover:text-[#D4A373] transition-colors">Digital Aptitude Assessment Platform</h4>
+            <p class="text-xs text-[#E6CCB2]/90 leading-relaxed">
+              Automated examination platform with Admin (Excel upload, test scheduling, results download) & Student (login, timed test, auto-evaluation) modules.
+            </p>
+          </div>
+          <div class="space-y-3 pt-2">
+            <div class="flex flex-wrap gap-1.5">
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-[#3D271D] text-[#D4A373] border border-[#C68B59]/30">HTML/CSS/JS</span>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-[#3D271D] text-[#D4A373] border border-[#C68B59]/30">Python/Flask</span>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-[#3D271D] text-[#D4A373] border border-[#C68B59]/30">SQLite</span>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-[#3D271D] text-[#D4A373] border border-[#C68B59]/30">PostgreSQL</span>
+            </div>
+            
+            <div class="flex flex-col gap-2">
+              <button onclick="openProjectModal('aptitude-platform')" class="w-full py-2 rounded-xl bg-[#3D271D] text-[#FFFBF7] hover:bg-[#5C3D2E] text-xs font-semibold border border-[#C68B59]/40 transition-all flex items-center justify-center space-x-1.5 shadow-sm">
+                <i data-lucide="info" class="w-3.5 h-3.5 text-[#D4A373]"></i>
+                <span>Details & Modules</span>
+              </button>
+
+              <div class="grid grid-cols-2 gap-2 text-xs">
+                <a href="./D APP.pdf" download class="py-1.5 px-2 rounded-xl bg-[#C68B59]/20 text-[#D4A373] hover:bg-[#C68B59] hover:text-[#140C07] font-semibold flex items-center justify-center space-x-1 border border-[#C68B59]/30 transition-all">
+                  <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+                  <span>Report (PDF)</span>
+                </a>
+                <a href="https://github.com/Harish5100/new-project" target="_blank" class="py-1.5 px-2 rounded-xl bg-[#3D271D] text-[#E6CCB2] hover:text-[#FFFBF7] font-semibold flex items-center justify-center space-x-1 border border-[#C68B59]/30 transition-all">
+                  <svg class="w-3.5 h-3.5 fill-current text-[#D4A373]" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                  <span>Source Code</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project Card 3: Stock Market -->
+        <div class="parchment-card flex flex-col justify-between space-y-4 group reveal reveal-up delay-300">
+          <div class="space-y-3">
+            <div class="w-12 h-12 rounded-xl bg-[#3D271D] text-[#D4A373] flex items-center justify-center border border-[#C68B59]/30">
+              <i data-lucide="line-chart" class="w-6 h-6"></i>
+            </div>
+            <h4 class="font-vintage-serif font-bold text-lg text-[#FFFBF7] group-hover:text-[#D4A373] transition-colors">AI-Driven Stock Market Prediction</h4>
+            <p class="text-xs text-[#E6CCB2]/90 leading-relaxed">
+              Predictive analytics platform utilizing Python and machine learning algorithms to analyze historical financial data and forecast stock price movements.
+            </p>
+          </div>
+          <div class="space-y-3 pt-2">
+            <div class="flex flex-wrap gap-1.5">
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-[#3D271D] text-[#D4A373] border border-[#C68B59]/30">Python</span>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-[#3D271D] text-[#D4A373] border border-[#C68B59]/30">Scikit-Learn</span>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-[#3D271D] text-[#D4A373] border border-[#C68B59]/30">Pandas</span>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-[#3D271D] text-[#D4A373] border border-[#C68B59]/30">PPTX</span>
+            </div>
+            
+            <div class="flex flex-col gap-2">
+              <button onclick="openProjectModal('stock-market')" class="w-full py-2 rounded-xl bg-[#3D271D] text-[#FFFBF7] hover:bg-[#5C3D2E] text-xs font-semibold border border-[#C68B59]/40 transition-all flex items-center justify-center space-x-1.5 shadow-sm">
+                <i data-lucide="info" class="w-3.5 h-3.5 text-[#D4A373]"></i>
+                <span>Details & Features</span>
+              </button>
+
+              <div class="grid grid-cols-2 gap-2 text-xs">
+                <a href="./ai_stock_prediction.pptx" download class="py-1.5 px-2 rounded-xl bg-[#C68B59]/20 text-[#D4A373] hover:bg-[#C68B59] hover:text-[#140C07] font-semibold flex items-center justify-center space-x-1 border border-[#C68B59]/30 transition-all">
+                  <i data-lucide="presentation" class="w-3.5 h-3.5"></i>
+                  <span>PPTX Deck</span>
+                </a>
+                <a href="https://github.com/Harish5100" target="_blank" class="py-1.5 px-2 rounded-xl bg-[#3D271D] text-[#E6CCB2] hover:text-[#FFFBF7] font-semibold flex items-center justify-center space-x-1 border border-[#C68B59]/30 transition-all">
+                  <svg class="w-3.5 h-3.5 fill-current text-[#D4A373]" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                  <span>Source Code</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS SECTION -->
+    <section id="skills" class="space-y-8 max-w-6xl mx-auto">
+      <div class="text-center space-y-2 reveal reveal-up">
+        <h3 class="font-vintage-serif text-[#C68B59] text-xs font-bold tracking-widest uppercase">✦ TECHNICAL PROFICIENCY ✦</h3>
+        <h2 class="font-vintage-serif text-3xl sm:text-4xl font-bold text-[#FFFBF7]">Skills & Tools</h2>
+      </div>
+
+      <div class="space-y-6">
+        <!-- Languages -->
+        <div class="parchment-card space-y-4 reveal reveal-up delay-100">
+          <h4 class="font-vintage-serif font-bold text-base text-[#D4A373] flex items-center">
+            <i data-lucide="code" class="w-4 h-4 mr-2"></i>
+            Programming Languages
+          </h4>
+          <div class="flex flex-wrap gap-3">
+            <span class="skill-tool-card px-4 py-2 rounded-xl text-xs font-semibold flex items-center space-x-2"><span>🐍 Python</span></span>
+            <span class="skill-tool-card px-4 py-2 rounded-xl text-xs font-semibold flex items-center space-x-2"><span>⚡ JavaScript (ES6+)</span></span>
+            <span class="skill-tool-card px-4 py-2 rounded-xl text-xs font-semibold flex items-center space-x-2"><span>☕ Java</span></span>
+            <span class="skill-tool-card px-4 py-2 rounded-xl text-xs font-semibold flex items-center space-x-2"><span>⚙️ C Language</span></span>
+            <span class="skill-tool-card px-4 py-2 rounded-xl text-xs font-semibold flex items-center space-x-2"><span>🗄️ SQL & SQLite</span></span>
+          </div>
+        </div>
+
+        <!-- Web & Frameworks -->
+        <div class="parchment-card space-y-4 reveal reveal-up delay-200">
+          <h4 class="font-vintage-serif font-bold text-base text-[#D4A373] flex items-center">
+            <i data-lucide="layers" class="w-4 h-4 mr-2"></i>
+            Web Development & Frameworks
+          </h4>
+          <div class="flex flex-wrap gap-3">
+            <span class="skill-tool-card px-4 py-2 rounded-xl text-xs font-semibold flex items-center space-x-2"><span>🌐 HTML5 / CSS3</span></span>
+            <span class="skill-tool-card px-4 py-2 rounded-xl text-xs font-semibold flex items-center space-x-2"><span>☕ Flask (Python)</span></span>
+            <span class="skill-tool-card px-4 py-2 rounded-xl text-xs font-semibold flex items-center space-x-2"><span>⚛️ React.js</span></span>
+            <span class="skill-tool-card px-4 py-2 rounded-xl text-xs font-semibold flex items-center space-x-2"><span>🔌 RESTful APIs</span></span>
+          </div>
+        </div>
+
+        <!-- Cloud & DevOps -->
+        <div class="parchment-card space-y-4 reveal reveal-up delay-300">
+          <h4 class="font-vintage-serif font-bold text-base text-[#D4A373] flex items-center">
+            <i data-lucide="cloud" class="w-4 h-4 mr-2"></i>
+            Cloud & DevOps Tools
+          </h4>
+          <div class="flex flex-wrap gap-3">
+            <span class="skill-tool-card px-4 py-2 rounded-xl text-xs font-semibold flex items-center space-x-2"><span>☁️ Oracle Cloud (OCI)</span></span>
+            <span class="skill-tool-card px-4 py-2 rounded-xl text-xs font-semibold flex items-center space-x-2"><span>🔄 GitHub Actions</span></span>
+            <span class="skill-tool-card px-4 py-2 rounded-xl text-xs font-semibold flex items-center space-x-2"><span>🌿 Git & GitHub</span></span>
+            <span class="skill-tool-card px-4 py-2 rounded-xl text-xs font-semibold flex items-center space-x-2"><span>▲ Vercel Cloud</span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CERTIFICATES SECTION -->
+    <section id="certificates" class="space-y-8 max-w-6xl mx-auto">
+      <div class="text-center space-y-2 reveal reveal-up">
+        <h3 class="font-vintage-serif text-[#C68B59] text-xs font-bold tracking-widest uppercase">✦ VERIFIED CREDENTIALS ✦</h3>
+        <h2 class="font-vintage-serif text-3xl sm:text-4xl font-bold text-[#FFFBF7]">Certificates & Badges</h2>
+      </div>
+
+      <!-- Filter Tabs -->
+      <div class="flex flex-wrap justify-center gap-2 reveal reveal-up delay-100" id="cert-tabs">
+        <button onclick="filterCerts('All')" class="tab-btn active px-4 py-2 rounded-xl text-xs font-semibold transition-all bg-[#D4A373] text-[#140C07]">All</button>
+        <button onclick="filterCerts('Cloud & Infrastructure')" class="tab-btn px-4 py-2 rounded-xl text-xs font-semibold transition-all parchment-card text-[#E6CCB2]">Cloud</button>
+        <button onclick="filterCerts('DevOps & Automation')" class="tab-btn px-4 py-2 rounded-xl text-xs font-semibold transition-all parchment-card text-[#E6CCB2]">DevOps</button>
+        <button onclick="filterCerts('Programming')" class="tab-btn px-4 py-2 rounded-xl text-xs font-semibold transition-all parchment-card text-[#E6CCB2]">Programming</button>
+        <button onclick="filterCerts('Competitive Programming')" class="tab-btn px-4 py-2 rounded-xl text-xs font-semibold transition-all parchment-card text-[#E6CCB2]">Competitive</button>
+      </div>
+
+      <!-- Grid -->
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6" id="cert-grid">
+        <!-- Injected via script.js -->
+      </div>
+    </section>
+
+    <!-- WORK EXPERIENCE SECTION -->
+    <section id="experience" class="space-y-8 max-w-6xl mx-auto">
+      <div class="text-center space-y-2 reveal reveal-up">
+        <h3 class="font-vintage-serif text-[#C68B59] text-xs font-bold tracking-widest uppercase">✦ CAREER JOURNEY ✦</h3>
+        <h2 class="font-vintage-serif text-3xl sm:text-4xl font-bold text-[#FFFBF7]">Work Experience</h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        <!-- Experience Card 1: Software Development Trainee -->
+        <div class="parchment-card space-y-3 reveal reveal-left delay-100">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-mono text-[#C68B59]">6 Months Trainee</span>
+            <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#C68B59]/20 text-[#D4A373] border border-[#C68B59]/30">Full Stack Python</span>
+          </div>
+          <h5 class="font-vintage-serif font-bold text-base text-[#FFFBF7]">Software Development Trainee</h5>
+          <p class="text-xs text-[#D4A373] font-semibold">TNCWWB (Government Organized Course)</p>
+          
+          <p class="text-xs text-[#E6CCB2]/90 leading-relaxed pt-1">
+            <strong>Full Stack Python Summary:</strong> Full Stack Python is a software-development training course that focuses on building complete web applications using Python for the backend and modern web technologies for the frontend.
+          </p>
+
+          <div class="space-y-1.5 pt-2">
+            <span class="text-[11px] font-bold text-[#D4A373] block uppercase tracking-wider">Key Training Areas:</span>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs text-[#E6CCB2]">
+              <div class="flex items-center space-x-1.5"><span>🐍</span><span>Python programming</span></div>
+              <div class="flex items-center space-x-1.5"><span>🌐</span><span>HTML, CSS & JavaScript</span></div>
+              <div class="flex items-center space-x-1.5"><span>⚙️</span><span>Flask/Django web dev</span></div>
+              <div class="flex items-center space-x-1.5"><span>🗄️</span><span>SQL & database management</span></div>
+              <div class="flex items-center space-x-1.5"><span>🔗</span><span>REST API development</span></div>
+              <div class="flex items-center space-x-1.5"><span>💻</span><span>Frontend + Backend integration</span></div>
+              <div class="flex items-center space-x-1.5"><span>🔧</span><span>Git & GitHub</span></div>
+              <div class="flex items-center space-x-1.5"><span>🚀</span><span>Web app deployment</span></div>
+              <div class="flex items-center space-x-1.5 sm:col-span-2"><span>🏗️</span><span>Real-world full-stack projects</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Experience Card 2: Web Development Intern - Book Buddy -->
+        <div class="parchment-card space-y-3 reveal reveal-right delay-200">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-mono text-[#C68B59]">2 Months Intern</span>
+            <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#C68B59]/20 text-[#D4A373] border border-[#C68B59]/30">Full Stack Python</span>
+          </div>
+          <h5 class="font-vintage-serif font-bold text-base text-[#FFFBF7]">Web Development Intern — Book Buddy</h5>
+          <p class="text-xs text-[#D4A373] font-semibold">Book Buddy Lending Library</p>
+          
+          <ul class="space-y-1.5 text-xs text-[#E6CCB2] list-disc list-inside pt-1">
+            <li>Developed a full-stack web application using Python, Flask, HTML, CSS, and SQLite for efficient book management.</li>
+            <li>Implemented backend functionality, database operations, and CRUD operations using Flask and SQLite.</li>
+            <li>Designed a responsive and user-friendly frontend interface using HTML and CSS.</li>
+            <li>Integrated frontend and backend components to create a functional web-based application.</li>
+            <li>Used Git/GitHub for project version control and code management.</li>
+          </ul>
+
+          <div class="grid grid-cols-2 gap-2 text-xs pt-2 border-t border-[#C68B59]/20">
+            <a href="https://www.book-buddy.in/" target="_blank" class="py-1.5 px-2 rounded-xl bg-[#3D271D] text-[#FFFBF7] hover:bg-[#5C3D2E] font-semibold flex items-center justify-center space-x-1.5 border border-[#C68B59]/40 transition-all shadow-sm">
+              <i data-lucide="globe" class="w-3.5 h-3.5 text-[#D4A373]"></i>
+              <span>Official Website</span>
+            </a>
+            <a href="https://www.linkedin.com/company/book-buddy-library-organization/" target="_blank" class="py-1.5 px-2 rounded-xl bg-[#0A66C2]/20 text-[#70B5F9] hover:bg-[#0A66C2] hover:text-[#FFFBF7] font-semibold flex items-center justify-center space-x-1.5 border border-[#0A66C2]/40 transition-all shadow-sm">
+              <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+              <span>LinkedIn Page</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION SECTION -->
+    <section id="education" class="space-y-8 max-w-6xl mx-auto">
+      <div class="text-center space-y-2 reveal reveal-up">
+        <h3 class="font-vintage-serif text-[#C68B59] text-xs font-bold tracking-widest uppercase">✦ ACADEMIC BACKGROUND ✦</h3>
+        <h2 class="font-vintage-serif text-3xl sm:text-4xl font-bold text-[#FFFBF7]">Education</h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        <!-- Education Card: Adhi College of Engineering & Technology -->
+        <div class="parchment-card space-y-4 reveal reveal-left delay-100">
+          <div class="flex items-center space-x-3">
+            <!-- College Logo Emblem Badge -->
+            <div class="w-12 h-12 rounded-xl bg-[#3D271D] text-[#D4A373] flex items-center justify-center border border-[#C68B59]/40 shadow-md shrink-0">
+              <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <span class="text-xs font-mono text-[#C68B59]">2023 – 2027 (Current)</span>
+              <h5 class="font-vintage-serif font-bold text-base text-[#FFFBF7]">B.Tech in Artificial Intelligence & Data Science</h5>
+            </div>
+          </div>
+
+          <div class="space-y-1">
+            <p class="text-xs font-bold text-[#D4A373]">Adhi College of Engineering and Technology</p>
+            <div class="inline-block text-xs font-extrabold text-[#140C07] bg-[#D4A373] px-2.5 py-0.5 rounded-full shadow-sm">
+              CGPA: 8.00
+            </div>
+          </div>
+
+          <p class="text-xs text-[#E6CCB2]/80 leading-relaxed">
+            Specializing in AI models, Data Science, Python programming, Data Structures, SQL Database Management, and Web Development.
+          </p>
+
+          <!-- Separate Column Links One by One -->
+          <div class="space-y-2 pt-2 border-t border-[#C68B59]/20">
+            <span class="text-[11px] font-bold text-[#C68B59] block uppercase tracking-wider">Official College Links:</span>
+            
+            <!-- Official Website Button -->
+            <a href="https://www.adhi.edu.in/" target="_blank" class="w-full py-2 px-3.5 rounded-xl bg-[#3D271D] text-[#FFFBF7] hover:bg-[#5C3D2E] border border-[#C68B59]/40 text-xs font-semibold flex items-center justify-between transition-all group shadow-sm">
+              <div class="flex items-center space-x-2.5">
+                <i data-lucide="globe" class="w-4 h-4 text-[#D4A373]"></i>
+                <span>Official College Website</span>
+              </div>
+              <i data-lucide="external-link" class="w-3.5 h-3.5 text-[#D4A373] group-hover:translate-x-0.5 transition-transform"></i>
+            </a>
+
+            <!-- Official Instagram Button with Guaranteed Visible SVG Logo -->
+            <a href="https://www.instagram.com/adhi_college?igsh=MW1uaTNzODQ3bjlpbw==" target="_blank" class="w-full py-2 px-3.5 rounded-xl bg-[#3D271D] text-[#FFFBF7] hover:bg-[#5C3D2E] border border-[#C68B59]/40 text-xs font-semibold flex items-center justify-between transition-all group shadow-sm">
+              <div class="flex items-center space-x-2.5">
+                <svg class="w-4 h-4 text-[#D4A373] fill-current" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                <span>Official College Instagram</span>
+              </div>
+              <i data-lucide="external-link" class="w-3.5 h-3.5 text-[#D4A373] group-hover:translate-x-0.5 transition-transform"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Secondary Education Card -->
+        <div class="parchment-card space-y-2 reveal reveal-right delay-200">
+          <span class="text-xs font-mono text-[#C68B59]">HSC & SSLC Completed</span>
+          <h5 class="font-vintage-serif font-bold text-base text-[#FFFBF7]">Higher Secondary & SSLC</h5>
+          <p class="text-xs text-[#D4A373]">Subramaniya Sastri Higher Secondary School, Arni</p>
+          <p class="text-xs text-[#E6CCB2]/80 leading-relaxed pt-1">Completed secondary education with strong foundation in Mathematics, Science, and Analytical Logic.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="space-y-8 max-w-6xl mx-auto">
+      <div class="text-center space-y-2 reveal reveal-up">
+        <h3 class="font-vintage-serif text-[#C68B59] text-xs font-bold tracking-widest uppercase">✦ GET IN TOUCH ✦</h3>
+        <h2 class="font-vintage-serif text-3xl sm:text-4xl font-bold text-[#FFFBF7]">Contact Me</h2>
+      </div>
+
+      <div class="grid md:grid-cols-12 gap-8">
+        <div class="md:col-span-5 parchment-card space-y-6">
+          <h4 class="font-vintage-serif font-bold text-lg text-[#FFFBF7]">Contact Information</h4>
+
+          <div class="space-y-4">
+            <div class="flex items-center space-x-3">
+              <div class="w-10 h-10 rounded-xl bg-[#3D271D] text-[#D4A373] flex items-center justify-center border border-[#C68B59]/30">
+                <i data-lucide="mail" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <span class="block text-xs text-[#E6CCB2]/70">Email</span>
+                <a href="mailto:d.harish902540@gmail.com" class="text-xs sm:text-sm font-semibold text-[#FFFBF7] hover:text-[#D4A373]">d.harish902540@gmail.com</a>
+              </div>
+            </div>
+
+            <div class="flex items-center space-x-3">
+              <div class="w-10 h-10 rounded-xl bg-[#3D271D] text-[#D4A373] flex items-center justify-center border border-[#C68B59]/30">
+                <i data-lucide="phone" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <span class="block text-xs text-[#E6CCB2]/70">Phone</span>
+                <a href="tel:+916379743522" class="text-xs sm:text-sm font-semibold text-[#FFFBF7] hover:text-[#D4A373]">+91 6379743522</a>
+              </div>
+            </div>
+
+            <div class="flex items-center space-x-3">
+              <div class="w-10 h-10 rounded-xl bg-[#3D271D] text-[#D4A373] flex items-center justify-center border border-[#C68B59]/30">
+                <i data-lucide="map-pin" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <span class="block text-xs text-[#E6CCB2]/70">Location</span>
+                <span class="text-xs sm:text-sm font-semibold text-[#FFFBF7]">Arni, Tiruvannamalai, Tamil Nadu</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="md:col-span-7">
+          <form onsubmit="handleContactSubmit(event)" class="parchment-card space-y-4">
+            <h4 class="font-vintage-serif font-bold text-lg text-[#FFFBF7]">Send a Message</h4>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <input type="text" id="contact-name" required placeholder="Your Name *" class="w-full px-4 py-2.5 rounded-xl bg-[#1E130B] border border-[#C68B59]/30 text-xs text-[#FFFBF7] placeholder-[#E6CCB2]/40 focus:outline-none focus:border-[#D4A373]" />
+              <input type="email" id="contact-email" required placeholder="Your Email *" class="w-full px-4 py-2.5 rounded-xl bg-[#1E130B] border border-[#C68B59]/30 text-xs text-[#FFFBF7] placeholder-[#E6CCB2]/40 focus:outline-none focus:border-[#D4A373]" />
+            </div>
+
+            <input type="text" id="contact-subject" placeholder="Subject" class="w-full px-4 py-2.5 rounded-xl bg-[#1E130B] border border-[#C68B59]/30 text-xs text-[#FFFBF7] placeholder-[#E6CCB2]/40 focus:outline-none focus:border-[#D4A373]" />
+
+            <textarea id="contact-message" rows="4" required placeholder="Write your message here..." class="w-full px-4 py-2.5 rounded-xl bg-[#1E130B] border border-[#C68B59]/30 text-xs text-[#FFFBF7] placeholder-[#E6CCB2]/40 focus:outline-none focus:border-[#D4A373]"></textarea>
+
+            <button type="submit" class="w-full py-3 rounded-xl bg-[#3D271D] text-[#FFFBF7] font-semibold text-xs border border-[#C68B59] hover:bg-[#5C3D2E] transition-all flex items-center justify-center space-x-2">
+              <i data-lucide="send" class="w-4 h-4 text-[#D4A373]"></i>
+              <span>Send Message</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="text-center text-xs text-[#E6CCB2]/60 pt-8 border-t border-[#C68B59]/20 space-y-2">
+      <p>© <span id="year"></span> Harish D. All Rights Reserved.</p>
+      <p class="text-[#C68B59]">Crafted with Vintage Book & Parchment UI Design System</p>
+    </footer>
+
+  </main>
+
+  <!-- MODAL CONTAINER (CERTIFICATE, PROJECT, RESUME) -->
+  <div id="modal-container" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md"></div>
+
+</body>
+</html>
+
+

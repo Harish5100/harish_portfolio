@@ -1,0 +1,615 @@
+/* ==========================================================================
+   HARISH D PORTFOLIO - VINTAGE PARCHMENT & MAHOGANY SIDEBAR DESIGN
+   ==========================================================================
+   Dark Mode:  Background #140C07 (Espresso), Cards #2A1B12, Text #FFFBF7 (Cream)
+   Light Mode: Background #FAF4EC (Parchment), Cards #FFFBF7 (Ivory), Text #2C1A10 (Mocha)
+   ========================================================================== */
+
+:root {
+  --bg-main: #140C07;
+  --card-bg: rgba(38, 24, 15, 0.85);
+  --text-main: #FFFBF7;
+  --text-secondary: #E6CCB2;
+  --primary-amber: #D4A373;
+  --accent-caramel: #C68B59;
+  --border-coffee: rgba(212, 163, 115, 0.22);
+}
+
+html.light-theme {
+  --bg-main: #FAF4EC;
+  --card-bg: rgba(255, 251, 247, 0.95);
+  --text-main: #2C1A10;
+  --text-secondary: #5C3D2E;
+  --primary-amber: #8C5A3C;
+  --accent-caramel: #C68B59;
+  --border-coffee: rgba(140, 90, 60, 0.25);
+}
+
+body {
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  overflow-x: hidden;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+/* --- VINTAGE CURSIVE & SERIF TYPOGRAPHY --- */
+.font-cursive {
+  font-family: 'Alex Brush', 'Great Vibes', 'Playfair Display', cursive;
+}
+
+.font-vintage-serif {
+  font-family: 'Cinzel', 'Playfair Display', Georgia, serif;
+}
+
+/* --- LIGHT THEME COMPREHENSIVE OVERRIDES --- */
+html.light-theme body {
+  background-color: #FAF4EC !important;
+  color: #2C1A10 !important;
+}
+
+html.light-theme .glass-panel,
+html.light-theme .parchment-card {
+  background: rgba(255, 251, 247, 0.95) !important;
+  border-color: rgba(140, 90, 60, 0.28) !important;
+  box-shadow: 0 10px 30px -10px rgba(140, 90, 60, 0.12) !important;
+}
+
+html.light-theme h1,
+html.light-theme h2,
+html.light-theme h3,
+html.light-theme h4,
+html.light-theme h5,
+html.light-theme .font-vintage-serif {
+  color: #2C1A10 !important;
+}
+
+html.light-theme .text-\[\#FFFBF7\] {
+  color: #2C1A10 !important;
+}
+
+html.light-theme .text-\[\#E6CCB2\] {
+  color: #5C3D2E !important;
+}
+
+html.light-theme .text-\[\#E6CCB2\]\/90,
+html.light-theme .text-\[\#E6CCB2\]\/80,
+html.light-theme .text-\[\#E6CCB2\]\/70,
+html.light-theme .text-\[\#E6CCB2\]\/50 {
+  color: #754E3B !important;
+}
+
+html.light-theme .bg-\[\#140C07\],
+html.light-theme .bg-\[\#1C120C\] {
+  background-color: #FAF4EC !important;
+  color: #2C1A10 !important;
+}
+
+html.light-theme .bg-\[\#2A1B12\],
+html.light-theme .bg-\[\#2A1B12\]\/80 {
+  background-color: #FFFBF7 !important;
+  color: #2C1A10 !important;
+}
+
+html.light-theme .bg-\[\#3D271D\] {
+  background-color: #E6CCB2 !important;
+  color: #2C1A10 !important;
+  border-color: rgba(140, 90, 60, 0.4) !important;
+}
+
+html.light-theme .border-\[\#D4A373\]\/30,
+html.light-theme .border-\[\#D4A373\]\/20,
+html.light-theme .border-\[\#D4A373\]\/40,
+html.light-theme .border-\[\#C68B59\]\/30,
+html.light-theme .border-\[\#C68B59\]\/20,
+html.light-theme .border-\[\#C68B59\]\/40 {
+  border-color: rgba(140, 90, 60, 0.3) !important;
+}
+
+html.light-theme .skill-tool-card {
+  background: #FFFBF7 !important;
+  color: #2C1A10 !important;
+  border-color: rgba(140, 90, 60, 0.3) !important;
+}
+
+html.light-theme input, 
+html.light-theme textarea {
+  background-color: #FFFBF7 !important;
+  color: #2C1A10 !important;
+  border-color: rgba(140, 90, 60, 0.3) !important;
+}
+
+html.light-theme input::placeholder, 
+html.light-theme textarea::placeholder {
+  color: #8C5A3C !important;
+}
+
+/* --- LIGHT THEME MODALS & MOBILE MENUS --- */
+html.light-theme #modal-container > div {
+  background-color: #FAF4EC !important;
+  color: #2C1A10 !important;
+  border-color: rgba(140, 90, 60, 0.35) !important;
+}
+
+html.light-theme #modal-container .bg-\[\#140C07\],
+html.light-theme #modal-container .bg-\[\#1C120C\]\/90 {
+  background-color: #F3E5D8 !important;
+  color: #2C1A10 !important;
+}
+
+html.light-theme header,
+html.light-theme #mobile-menu {
+  background-color: #EFE3D5 !important;
+  border-color: rgba(140, 90, 60, 0.25) !important;
+  color: #2C1A10 !important;
+}
+
+/* --- ARCHED PROFILE FRAME --- */
+.arch-frame {
+  border-radius: 170px 170px 0 0;
+  border: 2px solid #C68B59;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.6);
+}
+
+.arch-frame::after {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border-radius: 164px 164px 0 0;
+  border: 1px solid rgba(198, 139, 89, 0.4);
+  pointer-events: none;
+}
+
+/* --- ROTATING CIRCULAR WAX STAMP SEAL --- */
+.wax-stamp-seal {
+  position: absolute;
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  border: 2px dashed #C68B59;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(35, 21, 12, 0.85);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+  animation: rotate-seal 30s linear infinite;
+}
+
+@keyframes rotate-seal {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* --- PARCHMENT CARD SYSTEM --- */
+.parchment-card {
+  position: relative;
+  background: rgba(42, 27, 18, 0.85);
+  border: 1px solid rgba(212, 163, 115, 0.25);
+  border-radius: 1.25rem;
+  padding: 1.5rem;
+  transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.parchment-card::after {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border: 1px solid rgba(212, 163, 115, 0.12);
+  border-radius: 1rem;
+  pointer-events: none;
+}
+
+.parchment-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(212, 163, 115, 0.5);
+  box-shadow: 0 15px 35px -10px rgba(198, 139, 89, 0.3);
+}
+
+/* --- SIDEBAR & THEME OVERRIDES --- */
+aside {
+  background-color: #1E130B !important;
+  border-color: rgba(198, 139, 89, 0.3) !important;
+  color: #FFFBF7 !important;
+  transition: background-color 0.4s ease, border-color 0.4s ease, color 0.4s ease;
+}
+
+aside .font-vintage-serif {
+  color: #FFFBF7 !important;
+}
+
+aside .sidebar-link {
+  color: #E6CCB2 !important;
+}
+
+aside .social-icon-link {
+  color: #C68B59 !important;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+aside .social-icon-link:hover {
+  color: #FFFBF7 !important;
+  transform: translateY(-2px);
+}
+
+/* Light Theme Sidebar Overrides */
+html.light-theme aside,
+html.light-theme aside.bg-\[\#1E130B\] {
+  background-color: #E6D5C3 !important;
+  border-right: 1px solid rgba(140, 90, 60, 0.4) !important;
+  color: #2C1A10 !important;
+  box-shadow: 6px 0 25px rgba(120, 75, 45, 0.12) !important;
+}
+
+html.light-theme aside .font-vintage-serif {
+  color: #2C1A10 !important;
+}
+
+html.light-theme aside p {
+  color: #7A4E37 !important;
+}
+
+html.light-theme aside .sidebar-link {
+  color: #4A2E1B !important;
+}
+
+html.light-theme aside .sidebar-link:hover,
+html.light-theme aside .sidebar-link.active {
+  color: #2C1A10 !important;
+  background-color: rgba(140, 90, 60, 0.22) !important;
+  border-right: 4px solid #8C5A3C !important;
+  font-weight: 700 !important;
+}
+
+html.light-theme aside .social-icon-link {
+  color: #7A4E37 !important;
+}
+
+html.light-theme aside .social-icon-link:hover {
+  color: #2C1A10 !important;
+}
+
+/* --- SIDEBAR ACTIVE LINK --- */
+.sidebar-link {
+  transition: all 0.25s ease;
+}
+
+.sidebar-link:hover, .sidebar-link.active {
+  color: #D4A373;
+  background-color: rgba(198, 139, 89, 0.15);
+  border-right: 3px solid #C68B59;
+}
+
+
+/* --- VINTAGE TYPOGRAPHY OVERRIDES --- */
+h1, h2, h3, .vintage-heading {
+  font-family: 'Playfair Display', 'Cinzel', Georgia, serif;
+  letter-spacing: -0.01em;
+}
+
+/* --- CANVAS BACKGROUND --- */
+#bg-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+/* --- CARDS & GLASSMORPHISM SYSTEM --- */
+.glass-panel {
+  position: relative;
+  background: rgba(38, 24, 15, 0.85); /* #26180F mocha background */
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(212, 163, 115, 0.22); /* Warm amber border accent */
+  box-shadow: 0 12px 35px -10px rgba(0, 0, 0, 0.7),
+              0 0 1px 1px rgba(212, 163, 115, 0.12) inset;
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
+              box-shadow 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
+              border-color 0.3s ease,
+              background-color 0.4s ease;
+}
+
+.glass-panel:hover {
+  border-color: rgba(212, 163, 115, 0.5);
+  box-shadow: 0 15px 40px -10px rgba(198, 139, 89, 0.25),
+              0 0 15px rgba(212, 163, 115, 0.15) inset;
+}
+
+/* --- SPOTLIGHT MOUSE HOVER EFFECT --- */
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.spotlight-card::before {
+  content: '';
+  position: absolute;
+  top: var(--mouse-y, -100px);
+  left: var(--mouse-x, -100px);
+  width: 350px;
+  height: 350px;
+  background: radial-gradient(circle, rgba(212, 163, 115, 0.25) 0%, rgba(140, 90, 60, 0.12) 50%, transparent 80%);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  border-radius: 50%;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 1;
+}
+
+.spotlight-card:hover::before {
+  opacity: 1;
+}
+
+/* --- 3D PERSPECTIVE TILT PRESETS --- */
+.tilt-card {
+  transform-style: preserve-3d;
+  perspective: 1000px;
+  will-change: transform;
+}
+
+.tilt-content {
+  transform: translateZ(30px);
+  transition: transform 0.3s ease;
+}
+
+.tilt-card:hover {
+  box-shadow: 0 20px 40px -15px rgba(198, 139, 89, 0.35);
+}
+
+/* --- VINTAGE GRADIENT TEXT & AMBER GLOW --- */
+.gradient-text {
+  background: linear-gradient(135deg, #FFFBF7 0%, #E6CCB2 35%, #D4A373 70%, #C68B59 100%);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradient-shift 6s ease infinite;
+}
+
+html.light-theme .gradient-text {
+  background: linear-gradient(135deg, #2C1A10 0%, #5C3D2E 35%, #8C5A3C 70%, #C68B59 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gradient-text-gold {
+  background: linear-gradient(135deg, #F5EBE0 0%, #D4A373 50%, #C68B59 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+@keyframes gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #8C5A3C 0%, #C68B59 50%, #D4A373 100%);
+  color: #140C07;
+  font-weight: 700;
+  box-shadow: 0 4px 20px -4px rgba(198, 139, 89, 0.5);
+  transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #9C6747 0%, #D4A373 100%);
+  box-shadow: 0 6px 25px -2px rgba(212, 163, 115, 0.65);
+  transform: translateY(-2px);
+}
+
+.neon-border-glow {
+  position: relative;
+}
+
+.neon-border-glow::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, #D4A373, #8C5A3C);
+  z-index: -1;
+  opacity: 0;
+  filter: blur(12px);
+  transition: opacity 0.4s ease;
+}
+
+.neon-border-glow:hover::after {
+  opacity: 0.85;
+}
+
+/* --- VINTAGE SEALS & ORNAMENTS --- */
+.vintage-divider {
+  position: relative;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(212, 163, 115, 0.4), transparent);
+  margin: 2rem 0;
+}
+
+.vintage-divider::after {
+  content: '❖';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: var(--bg-main);
+  padding: 0 0.75rem;
+  color: #D4A373;
+  font-size: 0.85rem;
+}
+
+/* --- FLOATING 3D ANIMATION --- */
+.float-3d {
+  animation: float-3d-anim 4.5s ease-in-out infinite;
+}
+
+@keyframes float-3d-anim {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(1deg);
+  }
+}
+
+.pulse-glow {
+  animation: pulse-glow-anim 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse-glow-anim {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.05);
+  }
+}
+
+/* --- SCROLL REVEAL ANIMATIONS SYSTEM --- */
+.reveal {
+  opacity: 0;
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-up { transform: translateY(50px); }
+.reveal-down { transform: translateY(-50px); }
+.reveal-left { transform: translateX(-50px); }
+.reveal-right { transform: translateX(50px); }
+.reveal-scale { transform: scale(0.9); }
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0) translateX(0) scale(1);
+}
+
+/* Delay utilities */
+.delay-100 { transition-delay: 100ms; }
+.delay-200 { transition-delay: 200ms; }
+.delay-300 { transition-delay: 300ms; }
+.delay-400 { transition-delay: 400ms; }
+.delay-500 { transition-delay: 500ms; }
+
+/* --- SKILL PROGRESS BAR SHIMMER --- */
+.skill-progress-fill {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(90deg, #5C3D2E, #8C5A3C, #D4A373);
+  transition: width 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.skill-progress-fill::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 251, 247, 0.5), transparent);
+  animation: shimmer 2.5s infinite;
+}
+
+@keyframes shimmer {
+  0% { left: -100%; }
+  100% { left: 200%; }
+}
+
+/* --- CONTINUOUS HORIZONTAL MARQUEE LINEUP ROTATION --- */
+.marquee-container {
+  position: relative;
+  display: flex;
+  overflow: hidden;
+  user-select: none;
+  width: 100%;
+  padding: 0.75rem 0;
+  mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+}
+
+.marquee-track {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  animation: marquee-slide 22s linear infinite;
+  min-width: 100%;
+}
+
+.marquee-track.reverse {
+  animation-direction: reverse;
+}
+
+.marquee-track.slow {
+  animation-duration: 28s;
+}
+
+.marquee-container:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes marquee-slide {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+/* Skill tool badge hover enhancement */
+.skill-tool-card {
+  transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  background: rgba(44, 27, 18, 0.6);
+  border: 1px solid rgba(212, 163, 115, 0.2);
+}
+
+.skill-tool-card:hover {
+  transform: translateY(-4px) scale(1.05);
+  border-color: #D4A373;
+  box-shadow: 0 10px 25px -5px rgba(212, 163, 115, 0.35);
+  background: rgba(61, 39, 29, 0.8);
+}
+
+/* --- SCROLLBAR CUSTOMIZATION --- */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-main);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #5C3D2E, #C68B59, #D4A373);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #D4A373;
+}
+
+/* Selection highlight */
+::selection {
+  background-color: #C68B59;
+  color: #140C07;
+}
+
+/* --- GUARANTEED ICON VISIBILITY RULES --- */
+svg.lucide, i[data-lucide], .lucide {
+  display: inline-block !important;
+  vertical-align: middle !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  stroke: currentColor;
+}
+
+
